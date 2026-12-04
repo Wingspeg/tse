@@ -1,13 +1,24 @@
 # Non-Decomposable Ternary Authorization for Privacy-Preserving Computation: Gap Detection and an Attainable Placement-Leakage Floor
 
-A research artifact for exact, non-decomposable authorization over the three
-privacy-sensitive resource axes of a computing power network — *algorithm*,
-*compute*, and *data*. The artifact pairs the four mechanisms of the paper
-(JTA, JA-BPRP, TCEB, ERDB) with the full experiment harness: a deterministic
-rebuild of the A/C/D tables and governance labels from the Alibaba GPU
-cluster trace, the scripts behind every measured table, the result files
-from which each reported number is read, and a manifest mapping numbers to
-files.
+Privacy-preserving computation platforms schedule three assets together:
+algorithms, compute power, and data. Coordinating them demands authorization
+over the triple — which algorithm may execute on which compute resource with
+access to which data asset — yet existing systems either treat the three as
+independent dimensions under coarse-grained access control or decompose the
+joint decision into pairwise checks, and both silently admit combinations
+the policy forbids. This repository is the artifact of a paper that
+formalizes A/C/D authorization as a non-decomposable ternary relation
+R ⊆ A × C × D, proves that independent and pairwise projections leak, and
+turns the characterization into four mechanisms: JTA for exact gap detection
+and candidate-time rejection, JA-BPRP for randomized placement at the
+attainable leakage floor, TCEB for temporal-capacity evidence binding, and
+ERDB for hash-chain execution provenance. The evaluation runs on 1,261,050
+Alibaba GPU cluster tasks.
+
+The artifact ships the deterministic rebuild of the A/C/D tables and the
+governance labels, the implementation of the four mechanisms, the harness
+behind every measured table, the result files from which each reported
+number is read, and a manifest mapping numbers to files.
 
 > **Status:** research artifact accompanying a manuscript under review. The
 > privacy guarantee is average-case and prior-dependent (explicitly *not*
@@ -19,26 +30,30 @@ files.
 
 ## Highlights
 
-- **Exact ternary authorization (JTA).** The decision is one hash-table
-  lookup on the full triple $(a, c, d)$, so no unauthorized combination can
-  enter the pipeline: on the 1.26M-task trace, independent projections
-  silently admit **34%** and pairwise projections **14%** of unauthorized
-  combinations, while JTA admits zero at **0.16 µs** per query.
-- **Attainable placement-leakage floor (JA-BPRP).** For the placement
-  channel, the mutual information between the data asset and the observed
-  algorithm–compute pair is bounded below by the algorithm-identity
-  leakage, and the bound is met exactly when the compute choice is
-  independent of the asset given the algorithm. JA-BPRP attains the floor
-  to ten decimal places — **1.068 bits**, a **39.6%** cut from the observed
-  habit's 1.767.
-- **Evidence binding and provenance (TCEB, ERDB).** TCEB rejects every
-  harness-generated evidence-violation class (**6 of 6**) against freshness
-  attestation's 2 of 6; ERDB detects every tampering class the harness
-  generates (**4 of 4**) against final-output hashing's 1 of 4, with
-  integrity stated against an explicit software trust root.
-- **Reproducible experiments + manifest.** Every reported number is read
-  from a JSON file under `results/`; `manifest/paper_numbers.md` maps each
-  number to its file, and one script regenerates the publication figures
+- **The gap is structural (JTA).** Independent projections silently admit
+  **34%** and pairwise projections **14%** of unauthorized combinations,
+  while a static heuristic falsely rejects **30.6%** of legitimate
+  placements. JTA decides membership in the full triple with one hash-table
+  lookup — expected cost independent of the alphabet sizes — and admits
+  zero unauthorized triples at **0.16 µs** per query.
+- **A proven, attainable leakage floor (JA-BPRP).** On the placement
+  channel, I(Z;O) ≥ I(Z;A) for every policy, with equality exactly when the
+  compute choice is independent of the asset given the algorithm. The bound
+  is attainable whenever every algorithm's authorized compute supports
+  intersect, and the policy-family sweep confirms it at every threshold.
+  JA-BPRP attains the floor to ten decimal places: **1.068 bits**, a
+  **39.6%** cut from the observed habit's 1.767.
+- **Evidence binding that covers the generated classes (TCEB).** TCEB
+  rejects **6 of 6** harness-generated evidence-violation classes, where
+  freshness attestation covers 2 of 6, with guarantees stated against an
+  explicit software trust root.
+- **Provenance that covers the generated classes (ERDB).** ERDB detects
+  **4 of 4** harness-generated tampering classes, where final-output
+  hashing covers 1 of 4, because it does not link a segment to its compute
+  resource.
+- **Reproducible by construction.** Every reported number is read from a
+  JSON file under `results/`; `manifest/paper_numbers.md` maps each number
+  to its source, and one script regenerates the publication figures
   (PDF + 300 DPI PNG).
 
 ## Results snapshot
@@ -228,26 +243,29 @@ python -m unittest discover -p 'test_*.py' -v
 ## Caveats & honest notes
 
 This is a **research artifact**, not a production security library. The
-points to be aware of when reading the code or the paper:
+paper bounds its claims with four limitations, reproduced here:
 
-1. **Average-case, prior-dependent guarantee.** The JA-BPRP floor is mutual
-   information under the trace's empirical prior. It is *not* differential
-   privacy and carries no composition bound; §5 of the paper states this
-   rather than borrowing the DP label.
-2. **Replay harness, not production.** Every number comes from replaying
-   the Alibaba trace. The JTA row compares an implementation with the
-   relation it encodes — an implementation check that excludes
-   implementation error and says nothing about an adversary without the
-   policy.
-3. **Fixture-bound modules.** TCEB and ERDB detection is measured against
-   harness-generated violation classes on trace tasks; ERDB runs on 10% of
-   instances; the alphabet-scalability points are synthetic. Each is
-   labeled at its table.
-4. **What is not included.** The raw trace and all derived tables (size and
+1. **The authorization policy is static.** Incremental gap detection under
+   dynamic policy updates remains open.
+2. **The prior is known.** JA-BPRP presumes a known prior over secrets;
+   the guarantee is average-case mutual information under the trace's
+   empirical prior. It is *not* differential privacy and carries no
+   composition bound, and adversarial or unknown priors would weaken the
+   guarantee.
+3. **Scale is measured to 5,000 data assets.** Beyond that, gap
+   enumeration likely needs distribution.
+4. **Every number comes from a replay harness.** The enforcement path has
+   yet to be exercised inside a live computing power network. The JTA row
+   compares an implementation with the relation it encodes — an
+   implementation check that says nothing about an adversary without the
+   policy — and TCEB/ERDB detection is measured against the violation
+   classes the harness generates (ERDB on 10% of instances; the
+   alphabet-scalability points are synthetic).
+5. **What is not included.** The raw trace and all derived tables (size and
    redistribution terms; rebuilt by `dataprep/`), and exploratory
    variants that back no reported number (the P0/P1 posterior and
    JABRP/JACPP development branches).
-5. **Legacy directory.** `legacy/pef-prototype/` is an unrelated earlier
+6. **Legacy directory.** `legacy/pef-prototype/` is an unrelated earlier
    federated-learning prototype that used to live at this repository root;
    it is kept unchanged for history and is not part of this artifact.
 
