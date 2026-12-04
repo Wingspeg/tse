@@ -21,7 +21,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ACD = HERE.parents[3] / 'dataprep' / 'local_out' / 'acd'
+ACD = HERE.parent / 'dataprep' / 'local_out' / 'acd'
 
 
 def load_labels():

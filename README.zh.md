@@ -88,14 +88,14 @@ python 03b_heldout.py && python 03c_coarse.py
 python 04_frontier.py && python 05_channel_attack.py
 
 # 3. 构建 A/C/D 数据集与授权关系 R
-cd ../validation/acd_secure_v1/three_element_v1/acd_deep_v1
+cd ../experiments
 python prep_acd_dataset.py
 
 # 4. 重跑任意实测表，例如授权执行表
 python run_main_table.py
 
 # 5. 重出图表与数字-文件清单
-cd /path/to/tse
+cd ..
 python manifest/extract_and_plot.py
 ```
 
@@ -138,7 +138,7 @@ tse/
 │   ├── 04_frontier.py      # 率失真前沿（Blahut-Arimoto）
 │   ├── 05_channel_attack.py# 留出信道攻击与零信息地板
 │   └── out_meta/           # 匹配成本元数据
-├── validation/acd_secure_v1/three_element_v1/acd_deep_v1/  # 实验装置
+├── experiments/            # 实验装置（每张实测表一个脚本）
 │   ├── point1_auth_tensor.py    # JTA 核心
 │   ├── point3_evidence.py       # TCEB 证据账本
 │   ├── point3_rats.py           # 续期 / 新鲜度验证器
@@ -204,7 +204,7 @@ tse/
 
 ```bash
 # 单元测试（仅 CPU，<1 s）
-cd validation/acd_secure_v1/three_element_v1/acd_deep_v1
+cd experiments
 python -m unittest discover -p 'test_*.py' -v
 ```
 

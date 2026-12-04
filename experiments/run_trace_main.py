@@ -13,7 +13,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-DATA = HERE.parents[3] / 'dataprep' / 'local_out' / 'norm'
+DATA = HERE.parent / 'dataprep' / 'local_out' / 'norm'
 
 
 def load_triples():

@@ -24,7 +24,7 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-ACD = HERE.parents[3] / 'dataprep' / 'local_out' / 'acd'
+ACD = HERE.parent / 'dataprep' / 'local_out' / 'acd'
 B = 1000
 SEED = 20261201
 DAY = 86400.0

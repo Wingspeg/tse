@@ -103,14 +103,14 @@ python 03b_heldout.py && python 03c_coarse.py
 python 04_frontier.py && python 05_channel_attack.py
 
 # 3. Build the A/C/D dataset and the authorization relation R.
-cd ../validation/acd_secure_v1/three_element_v1/acd_deep_v1
+cd ../experiments
 python prep_acd_dataset.py
 
 # 4. Re-run any measured table; e.g. authorization enforcement.
 python run_main_table.py
 
 # 5. Regenerate the figures and the number-to-file manifest.
-cd /path/to/tse
+cd ..
 python manifest/extract_and_plot.py
 ```
 
@@ -155,7 +155,7 @@ tse/
 │   ├── 04_frontier.py      # rate-distortion frontier (Blahut-Arimoto)
 │   ├── 05_channel_attack.py# held-out channel attack and null floors
 │   └── out_meta/           # matched-cost metadata
-├── validation/acd_secure_v1/three_element_v1/acd_deep_v1/  # experiment harness
+├── experiments/            # experiment harness (one script per measured table)
 │   ├── point1_auth_tensor.py    # JTA core
 │   ├── point3_evidence.py       # TCEB evidence ledger
 │   ├── point3_rats.py           # renewal / freshness verifier
@@ -221,7 +221,7 @@ is fixed in the scripts (each run script keeps its constants at the top).
 
 ```bash
 # Unit tests (CPU only, <1 s)
-cd validation/acd_secure_v1/three_element_v1/acd_deep_v1
+cd experiments
 python -m unittest discover -p 'test_*.py' -v
 ```
 

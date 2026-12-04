@@ -20,7 +20,7 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-OUT = HERE.parents[3] / 'dataprep' / 'local_out' / 'acd'
+OUT = HERE.parent / 'dataprep' / 'local_out' / 'acd'
 
 GRIDS = [
     (10, 4, 100),      # original endpoint

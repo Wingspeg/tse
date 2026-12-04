@@ -13,9 +13,9 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-DATA = HERE.parents[3] / 'dataprep' / 'local_out' / 'norm'
-ACD = HERE.parents[3] / 'dataprep' / 'local_out' / 'acd'
-OUT = HERE.parents[3] / 'dataprep' / 'local_out' / 'acd'
+DATA = HERE.parent / 'dataprep' / 'local_out' / 'norm'
+ACD = HERE.parent / 'dataprep' / 'local_out' / 'acd'
+OUT = HERE.parent / 'dataprep' / 'local_out' / 'acd'
 
 KINDS = ('valid', 'tamper', 'replay', 'wrong_compute', 'incomplete')
 

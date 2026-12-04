@@ -27,8 +27,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-DATA = HERE.parents[3] / 'dataprep' / 'local_out' / 'norm'
-OUT = HERE.parents[3] / 'dataprep' / 'local_out' / 'acd'
+DATA = HERE.parent / 'dataprep' / 'local_out' / 'norm'
+OUT = HERE.parent / 'dataprep' / 'local_out' / 'acd'
 
 THRESHOLD = 4  # sens(d) + priv(a) + trust(c) >= 4 to be authorized
 

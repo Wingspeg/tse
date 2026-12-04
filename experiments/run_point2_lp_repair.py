@@ -43,7 +43,7 @@ import highspy
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-ACD = HERE.parents[3] / 'dataprep' / 'local_out' / 'acd'
+ACD = HERE.parent / 'dataprep' / 'local_out' / 'acd'
 OUT = ACD
 SOLVER_TOL = 1e-9          # HiGHS primal feasibility / optimality tolerance
 REPORT_DP = 10

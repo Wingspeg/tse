@@ -26,7 +26,7 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-DATAPREP = HERE.parents[3] / 'dataprep'
+DATAPREP = HERE.parent / 'dataprep'
 os.environ.setdefault('SEC_OUT', str(DATAPREP / 'local_out'))
 sys.path.insert(0, str(DATAPREP))
 
