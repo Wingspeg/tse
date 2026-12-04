@@ -1,0 +1,66 @@
+{
+  "total_rows": 1261050,
+  "authorized_placements": 1048065,
+  "unauthorized_placements": 212985,
+  "A": 24,
+  "C": 6,
+  "D": 1433,
+  "R_size": 136090,
+  "methods": {
+    "none": {
+      "tp_violation_caught": 0,
+      "fn_violation_missed": 212985,
+      "fp_authorized_rejected": 0,
+      "tn_authorized_accepted": 1048065,
+      "detection_rate": 0.0,
+      "false_reject_rate": 0.0,
+      "precision": 0.0
+    },
+    "independent": {
+      "tp_violation_caught": 0,
+      "fn_violation_missed": 212985,
+      "fp_authorized_rejected": 0,
+      "tn_authorized_accepted": 1048065,
+      "detection_rate": 0.0,
+      "false_reject_rate": 0.0,
+      "precision": 0.0
+    },
+    "pairwise": {
+      "tp_violation_caught": 189173,
+      "fn_violation_missed": 23812,
+      "fp_authorized_rejected": 0,
+      "tn_authorized_accepted": 1048065,
+      "detection_rate": 0.888199,
+      "false_reject_rate": 0.0,
+      "precision": 1.0
+    },
+    "label": {
+      "tp_violation_caught": 11725,
+      "fn_violation_missed": 201260,
+      "fp_authorized_rejected": 320541,
+      "tn_authorized_accepted": 727524,
+      "detection_rate": 0.055051,
+      "false_reject_rate": 0.305841,
+      "precision": 0.035288
+    },
+    "joint": {
+      "tp_violation_caught": 212985,
+      "fn_violation_missed": 0,
+      "fp_authorized_rejected": 0,
+      "tn_authorized_accepted": 1048065,
+      "detection_rate": 1.0,
+      "false_reject_rate": 0.0,
+      "precision": 1.0
+    }
+  },
+  "gates": {
+    "G1_joint_exact": true,
+    "G2_none_zero": true,
+    "G3_decomposition_misses": true,
+    "G4_label_false_rejects": true,
+    "G5_full_data": true
+  },
+  "all_gates_passed": true,
+  "elapsed_sec": 7.5,
+  "scope": "full A/C/D dataset (1.26M rows), governance policy R, no sampling"
+}

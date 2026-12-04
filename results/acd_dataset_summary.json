@@ -1,0 +1,20 @@
+{
+  "total_rows": 1261050,
+  "A": 24,
+  "C": 6,
+  "D": 1433,
+  "R_size": 136090,
+  "whitelist_size": 2,
+  "projection_product_beta": 206352,
+  "alpha_size": 164820,
+  "independent_gap": 70262,
+  "pairwise_gap": 28730,
+  "nondecomposable": true,
+  "authorized_placements": 1048065,
+  "unauthorized_placements": 212985,
+  "train_rows": 882735,
+  "test_rows": 378315,
+  "threshold": 4,
+  "policy": "sensitivity(d) + privacy_level(a) + trust_level(c) >= 4",
+  "elapsed_sec": 26.9
+}

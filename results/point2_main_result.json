@@ -1,0 +1,39 @@
+{
+  "total_placements": 1261050,
+  "methods": {
+    "real_placement": {
+      "map_accuracy": 0.004754,
+      "cmi_bits": 1.763146,
+      "max_pair_tv": 1.0
+    },
+    "deterministic": {
+      "map_accuracy": 0.006242,
+      "cmi_bits": 1.837477,
+      "max_pair_tv": 1.0
+    },
+    "URFS_uniform": {
+      "map_accuracy": 0.00218,
+      "cmi_bits": 1.144831,
+      "max_pair_tv": 1.0
+    },
+    "common_cost": {
+      "map_accuracy": 0.013079,
+      "cmi_bits": 1.144831,
+      "max_pair_tv": 1.0
+    },
+    "JA_BPRP": {
+      "map_accuracy": 0.002941,
+      "cmi_bits": 1.085449,
+      "max_pair_tv": 1.0
+    }
+  },
+  "gates": {
+    "G1_full_data": true,
+    "G2_deterministic_higher_map": true,
+    "G3_urfs_lowest_cmi": true,
+    "G4_jabrp_lowest_cmi": true
+  },
+  "all_gates_passed": true,
+  "elapsed_sec": 23.6,
+  "scope": "point-2 privacy main table on full real data (1.26M placements)"
+}

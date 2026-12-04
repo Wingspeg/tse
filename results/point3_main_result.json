@@ -1,0 +1,135 @@
+{
+  "total_tasks": 1261050,
+  "methods": {
+    "TCEB": {
+      "valid": {
+        "accept": 1261050,
+        "reject": 0
+      },
+      "wrong_task": {
+        "accept": 0,
+        "reject": 1261050
+      },
+      "replay": {
+        "accept": 0,
+        "reject": 1261050
+      },
+      "expired": {
+        "accept": 0,
+        "reject": 1261050
+      },
+      "tampered": {
+        "accept": 0,
+        "reject": 1261050
+      },
+      "overcommit": {
+        "accept": 0,
+        "reject": 1261050
+      },
+      "short_interval": {
+        "accept": 0,
+        "reject": 1261050
+      }
+    },
+    "RATS": {
+      "valid": {
+        "accept": 1261050,
+        "reject": 0
+      },
+      "wrong_task": {
+        "accept": 1261050,
+        "reject": 0
+      },
+      "replay": {
+        "accept": 1261050,
+        "reject": 0
+      },
+      "expired": {
+        "accept": 0,
+        "reject": 1261050
+      },
+      "tampered": {
+        "accept": 0,
+        "reject": 1261050
+      },
+      "overcommit": {
+        "accept": 1261050,
+        "reject": 0
+      },
+      "short_interval": {
+        "accept": 1261050,
+        "reject": 0
+      }
+    },
+    "RATS_no_epoch": {
+      "valid": {
+        "accept": 1261050,
+        "reject": 0
+      },
+      "wrong_task": {
+        "accept": 1261050,
+        "reject": 0
+      },
+      "replay": {
+        "accept": 1261050,
+        "reject": 0
+      },
+      "expired": {
+        "accept": 0,
+        "reject": 1261050
+      },
+      "tampered": {
+        "accept": 0,
+        "reject": 1261050
+      },
+      "overcommit": {
+        "accept": 1261050,
+        "reject": 0
+      },
+      "short_interval": {
+        "accept": 1261050,
+        "reject": 0
+      }
+    },
+    "Static": {
+      "valid": {
+        "accept": 1261050,
+        "reject": 0
+      },
+      "wrong_task": {
+        "accept": 1261050,
+        "reject": 0
+      },
+      "replay": {
+        "accept": 1261050,
+        "reject": 0
+      },
+      "expired": {
+        "accept": 1261050,
+        "reject": 0
+      },
+      "tampered": {
+        "accept": 0,
+        "reject": 1261050
+      },
+      "overcommit": {
+        "accept": 1261050,
+        "reject": 0
+      },
+      "short_interval": {
+        "accept": 0,
+        "reject": 1261050
+      }
+    }
+  },
+  "gates": {
+    "G1_tceb_valid_accept": true,
+    "G2_tceb_reject_all_violations": true,
+    "G3_rats_misses_task_capacity": true,
+    "G4_static_misses_replay_task": true,
+    "G5_full_data": true
+  },
+  "all_gates_passed": true,
+  "elapsed_sec": 550.3,
+  "scope": "point-3 main table on full real data (1.26M tasks)"
+}

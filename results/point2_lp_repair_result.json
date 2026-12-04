@@ -1,0 +1,470 @@
+{
+  "scope": "point-2 privacy main table, repaired: one population (authorized placements), one feasible set, analytic MI/MAP floors verified and the MAP LP actually solved",
+  "population_rows": 1048065,
+  "excluded_unauthorized_rows": 212985,
+  "n_secrets": 1127,
+  "n_request_pairs": 2055,
+  "n_algorithms": 21,
+  "common_authorized_support": {
+    "a000": [
+      "c3",
+      "c4",
+      "c5"
+    ],
+    "a001": [
+      "c-1",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5"
+    ],
+    "a002": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5"
+    ],
+    "a003": [
+      "c-1",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5"
+    ],
+    "a004": [
+      "c-1",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5"
+    ],
+    "a006": [
+      "c-1",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5"
+    ],
+    "a007": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5"
+    ],
+    "a008": [
+      "c3",
+      "c4",
+      "c5"
+    ],
+    "a009": [
+      "c3",
+      "c4",
+      "c5"
+    ],
+    "a010": [
+      "c-1",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5"
+    ],
+    "a011": [
+      "c-1",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5"
+    ],
+    "a013": [
+      "c-1",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5"
+    ],
+    "a014": [
+      "c-1",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5"
+    ],
+    "a015": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5"
+    ],
+    "a016": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5"
+    ],
+    "a018": [
+      "c-1",
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5"
+    ],
+    "a019": [
+      "c3",
+      "c4",
+      "c5"
+    ],
+    "a020": [
+      "c3",
+      "c4",
+      "c5"
+    ],
+    "a021": [
+      "c3",
+      "c4",
+      "c5"
+    ],
+    "a022": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5"
+    ],
+    "a023": [
+      "c3",
+      "c4",
+      "c5"
+    ]
+  },
+  "analytic_floors": {
+    "mi_floor_bits": 1.0675911211252802,
+    "map_floor": 0.3558338461832043,
+    "identity": "I(Z;O)=I(Z;A)+I(Z;C|A); MAP>=sum_a max_d P(a,d); both equalities hold iff C is independent of Z given A",
+    "attainable": true
+  },
+  "tv_degeneracy": {
+    "solved": "analytically",
+    "tv_star": 2.0,
+    "reason": "asset pairs with disjoint authorized (a,c) support force TV to its maximum for every feasible policy, so TV cannot separate policies on this alphabet",
+    "disjoint_pairs": 198314,
+    "total_asset_pairs": 634501,
+    "witness": [
+      "d00000",
+      "d00008",
+      [
+        [
+          "a002",
+          "c-1"
+        ],
+        [
+          "a002",
+          "c1"
+        ],
+        [
+          "a002",
+          "c2"
+        ],
+        [
+          "a002",
+          "c3"
+        ],
+        [
+          "a002",
+          "c4"
+        ],
+        [
+          "a002",
+          "c5"
+        ],
+        [
+          "a009",
+          "c1"
+        ],
+        [
+          "a009",
+          "c2"
+        ],
+        [
+          "a009",
+          "c3"
+        ],
+        [
+          "a009",
+          "c4"
+        ],
+        [
+          "a009",
+          "c5"
+        ],
+        [
+          "a020",
+          "c1"
+        ],
+        [
+          "a020",
+          "c2"
+        ],
+        [
+          "a020",
+          "c3"
+        ],
+        [
+          "a020",
+          "c4"
+        ],
+        [
+          "a020",
+          "c5"
+        ],
+        [
+          "a021",
+          "c-1"
+        ],
+        [
+          "a021",
+          "c1"
+        ],
+        [
+          "a021",
+          "c2"
+        ],
+        [
+          "a021",
+          "c3"
+        ],
+        [
+          "a021",
+          "c4"
+        ],
+        [
+          "a021",
+          "c5"
+        ],
+        [
+          "a022",
+          "c-1"
+        ],
+        [
+          "a022",
+          "c1"
+        ],
+        [
+          "a022",
+          "c2"
+        ],
+        [
+          "a022",
+          "c3"
+        ],
+        [
+          "a022",
+          "c4"
+        ],
+        [
+          "a022",
+          "c5"
+        ]
+      ],
+      [
+        [
+          "a023",
+          "c-1"
+        ],
+        [
+          "a023",
+          "c1"
+        ],
+        [
+          "a023",
+          "c2"
+        ],
+        [
+          "a023",
+          "c3"
+        ],
+        [
+          "a023",
+          "c4"
+        ],
+        [
+          "a023",
+          "c5"
+        ]
+      ]
+    ]
+  },
+  "map_lp": {
+    "solver": "HiGHS 1.16.0",
+    "model_status": "HighsModelStatus.kOptimal",
+    "objective_map": 0.3558338461832043,
+    "primal_dual_gap": 0.0,
+    "max_primal_infeasibility": 0.0,
+    "max_dual_infeasibility": 0.0,
+    "simplex_iterations": 2314,
+    "n_variables": 10643,
+    "n_constraints": 12577,
+    "tolerance": 1e-09
+  },
+  "ablation_cmi_bits": {
+    "JA_BPRP_full": 1.0675911211252822,
+    "no_independence_opt": 1.0854494013655516,
+    "no_randomization": 1.8251329710933943,
+    "no_auth_filter": 1.0675911211252815
+  },
+  "published_baseline_proxy": {
+    "Chen_2025_algorithm_modal_proxy": {
+      "map_accuracy": 0.3564502201676423,
+      "cmi_bits": 1.128116411219016
+    },
+    "URFS": {
+      "map_accuracy": 0.35583613611751175,
+      "cmi_bits": 1.0854494013655516
+    },
+    "JA_BPRP": {
+      "map_accuracy": 0.35583384618320424,
+      "cmi_bits": 1.0675911211252822
+    }
+  },
+  "methods": {
+    "real_placement": {
+      "map_accuracy": 0.3898021592,
+      "cmi_bits": 1.7671876647,
+      "max_pair_tv": 2.0,
+      "max_pair_tv_overlap": 1.9999929782,
+      "n_observations": 67,
+      "n_secrets": 1127,
+      "asset_pairs": 634501,
+      "disjoint_support_pairs": 325799,
+      "disjoint_witness": [
+        "d00000",
+        "d00008"
+      ],
+      "mass": 1.0,
+      "feasible_support": true
+    },
+    "deterministic": {
+      "map_accuracy": 0.396849432,
+      "cmi_bits": 1.8251329711,
+      "max_pair_tv": 2.0,
+      "max_pair_tv_overlap": 1.9999368037,
+      "n_observations": 53,
+      "n_secrets": 1127,
+      "asset_pairs": 634501,
+      "disjoint_support_pairs": 433709,
+      "disjoint_witness": [
+        "d00000",
+        "d00001"
+      ],
+      "mass": 1.0,
+      "feasible_support": true
+    },
+    "URFS": {
+      "map_accuracy": 0.3558361361,
+      "cmi_bits": 1.0854494014,
+      "max_pair_tv": 2.0,
+      "max_pair_tv_overlap": 1.9999473365,
+      "n_observations": 121,
+      "n_secrets": 1127,
+      "asset_pairs": 634501,
+      "disjoint_support_pairs": 198314,
+      "disjoint_witness": [
+        "d00000",
+        "d00008"
+      ],
+      "mass": 1.0,
+      "feasible_support": true
+    },
+    "algorithm_modal": {
+      "map_accuracy": 0.3564502202,
+      "cmi_bits": 1.1281164112,
+      "max_pair_tv": 2.0,
+      "max_pair_tv_overlap": 1.9999368037,
+      "n_observations": 26,
+      "n_secrets": 1127,
+      "asset_pairs": 634501,
+      "disjoint_support_pairs": 290456,
+      "disjoint_witness": [
+        "d00000",
+        "d00008"
+      ],
+      "mass": 1.0,
+      "feasible_support": true
+    },
+    "MAP_LP_only": {
+      "map_accuracy": 0.3558338462,
+      "cmi_bits": 2.5927453174,
+      "max_pair_tv": 2.0,
+      "max_pair_tv_overlap": 1.9999368037,
+      "n_observations": 71,
+      "n_secrets": 1127,
+      "asset_pairs": 634501,
+      "disjoint_support_pairs": 530502,
+      "disjoint_witness": [
+        "d00000",
+        "d00008"
+      ],
+      "mass": 1.0,
+      "feasible_support": true
+    },
+    "JA_BPRP": {
+      "map_accuracy": 0.3558338462,
+      "cmi_bits": 1.0675911211,
+      "max_pair_tv": 2.0,
+      "max_pair_tv_overlap": 1.9999368037,
+      "n_observations": 100,
+      "n_secrets": 1127,
+      "asset_pairs": 634501,
+      "disjoint_support_pairs": 198314,
+      "disjoint_witness": [
+        "d00000",
+        "d00008"
+      ],
+      "mass": 1.0,
+      "feasible_support": true
+    },
+    "global_uniform_INFEASIBLE": {
+      "map_accuracy": 0.3558338462,
+      "cmi_bits": 1.0675911211,
+      "max_pair_tv": 2.0,
+      "max_pair_tv_overlap": 1.9999368037,
+      "n_observations": 126,
+      "n_secrets": 1127,
+      "asset_pairs": 634501,
+      "disjoint_support_pairs": 198314,
+      "disjoint_witness": [
+        "d00000",
+        "d00008"
+      ],
+      "mass": 1.0,
+      "feasible_support": false
+    }
+  },
+  "gates": {
+    "G1_common_population": true,
+    "G2_common_alphabet": true,
+    "G3_tv_floor_attained": true,
+    "G4_lp_optimal_status": true,
+    "G5_common_support_nonempty": true,
+    "G6_mi_floor_attained": true,
+    "G7_map_floor_attained": true,
+    "G8_map_lp_also_at_map_floor": true,
+    "G9_map_lp_misses_mi_floor": true,
+    "G10_dominates_urfs_on_both": true,
+    "G11_map_lower_bound_holds": true
+  },
+  "all_gates_passed": true,
+  "elapsed_sec": 3.8
+}

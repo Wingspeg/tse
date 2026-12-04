@@ -1,0 +1,249 @@
+{
+  "winsor_cap": 20.0,
+  "min_cell": 500,
+  "utilisation_overall": 0.34776784942578703,
+  "channels": {
+    "algo": {
+      "n_symbols": 6,
+      "n_types": 5,
+      "placements": 888742.0,
+      "ratios": {
+        "D_dur": {
+          "unweighted": {
+            "n": 22,
+            "min": 0.0005567928730512249,
+            "max": 10.258741258741258,
+            "p50": 1.0163787145818937,
+            "p90": 2.2097948898647974,
+            "p99": 9.237335530711322,
+            "mean": 1.6598244129087463
+          },
+          "placement_weighted": {
+            "n": 22,
+            "min": 0.0005567928730512249,
+            "max": 10.258741258741258,
+            "p50": 1.0,
+            "p90": 1.5414012738853504,
+            "p99": 5.3949044585987265,
+            "mean": 1.2413578279765285
+          },
+          "cells_above_cap": 0,
+          "cells_total": 22,
+          "share_above_cap": 0.0,
+          "placement_share_above_cap": 0.0,
+          "habit_expected_distortion_raw": 6.068798177975629,
+          "habit_expected_distortion_winsorized": 6.068798177975629
+        },
+        "D_csec": {
+          "unweighted": {
+            "n": 22,
+            "min": 0.0020512820512820513,
+            "max": 19.2655737704918,
+            "p50": 1.026883206634416,
+            "p90": 2.101561630307928,
+            "p99": 15.879739448901276,
+            "mean": 1.9809626650282588
+          },
+          "placement_weighted": {
+            "n": 22,
+            "min": 0.0020512820512820513,
+            "max": 19.2655737704918,
+            "p50": 1.0,
+            "p90": 1.2553191489361701,
+            "p99": 2.1361702127659576,
+            "mean": 1.1115020596391059
+          },
+          "cells_above_cap": 0,
+          "cells_total": 22,
+          "share_above_cap": 0.0,
+          "placement_share_above_cap": 0.0,
+          "habit_expected_distortion_raw": 5.310930031317621,
+          "habit_expected_distortion_winsorized": 5.310930031317621
+        }
+      },
+      "overflow": {
+        "observed_habit_overflow": 0.0,
+        "overflow_vs_obs": {
+          "n": 20,
+          "min": 0.0,
+          "max": 0.12595361058793023,
+          "p50": 0.02096101068606132,
+          "p90": 0.12595358051919395,
+          "p99": 0.12595360864768834,
+          "mean": 0.057842498580334765
+        },
+        "n_anchors": 20,
+        "n_feasible_relative": 10,
+        "per_type_share_at_worst_anchor": {
+          "MISC": 0.0,
+          "P100": 0.0,
+          "T4": 0.0,
+          "V100": 1.0,
+          "V100M32": 0.0
+        }
+      }
+    },
+    "tenant": {
+      "n_symbols": 111,
+      "n_types": 5,
+      "placements": 3615262.0,
+      "ratios": {
+        "D_dur": {
+          "unweighted": {
+            "n": 272,
+            "min": 7.603406326034063e-05,
+            "max": 11013.5,
+            "p50": 1.0,
+            "p90": 2.539343205527461,
+            "p99": 1515.6650000000436,
+            "mean": 81.66163019541632
+          },
+          "placement_weighted": {
+            "n": 272,
+            "min": 7.603406326034063e-05,
+            "max": 11013.5,
+            "p50": 1.0,
+            "p90": 1.5178481649069884,
+            "p99": 8.170765027322405,
+            "mean": 15.563806998148792
+          },
+          "cells_above_cap": 15,
+          "cells_total": 272,
+          "share_above_cap": 0.05514705882352941,
+          "placement_share_above_cap": 0.008563694692113601,
+          "habit_expected_distortion_raw": 133.52583182282274,
+          "habit_expected_distortion_winsorized": 7.195907203418574
+        },
+        "D_csec": {
+          "unweighted": {
+            "n": 272,
+            "min": 7.603406326034063e-05,
+            "max": 5506.75,
+            "p50": 1.0,
+            "p90": 4.841422954606968,
+            "p99": 1925.3200000000288,
+            "mean": 64.9991796207573
+          },
+          "placement_weighted": {
+            "n": 272,
+            "min": 7.603406326034063e-05,
+            "max": 5506.75,
+            "p50": 1.0,
+            "p90": 1.526842584167425,
+            "p99": 25.186837702175126,
+            "mean": 10.663527789705956
+          },
+          "cells_above_cap": 19,
+          "cells_total": 272,
+          "share_above_cap": 0.06985294117647059,
+          "placement_share_above_cap": 0.011133079704873395,
+          "habit_expected_distortion_raw": 114.08963588585397,
+          "habit_expected_distortion_winsorized": 10.766575969085135
+        }
+      },
+      "overflow": {
+        "observed_habit_overflow": 0.0,
+        "overflow_vs_obs": {
+          "n": 20,
+          "min": 0.0,
+          "max": 0.05260436020459527,
+          "p50": 0.0,
+          "p90": 0.04890169822621493,
+          "p99": 0.05232080031528031,
+          "mean": 0.012633139721895373
+        },
+        "n_anchors": 20,
+        "n_feasible_relative": 13,
+        "per_type_share_at_worst_anchor": {
+          "MISC": 0.0,
+          "P100": 0.0,
+          "T4": 0.0,
+          "V100": 1.0,
+          "V100M32": 0.0
+        }
+      }
+    },
+    "datagroup": {
+      "n_symbols": 158,
+      "n_types": 5,
+      "placements": 559520.0,
+      "ratios": {
+        "D_dur": {
+          "unweighted": {
+            "n": 335,
+            "min": 0.00011321181931393638,
+            "max": 384.0,
+            "p50": 1.0,
+            "p90": 1.2326588699660084,
+            "p99": 6.294095818483714,
+            "mean": 4.168074584363988
+          },
+          "placement_weighted": {
+            "n": 335,
+            "min": 0.00011321181931393638,
+            "max": 384.0,
+            "p50": 1.0,
+            "p90": 1.1138663967611335,
+            "p99": 2.0,
+            "mean": 2.432611493997228
+          },
+          "cells_above_cap": 3,
+          "cells_total": 335,
+          "share_above_cap": 0.008955223880597015,
+          "placement_share_above_cap": 0.004244709751215327,
+          "habit_expected_distortion_raw": 5.753814134023571,
+          "habit_expected_distortion_winsorized": 2.4761000557402557
+        },
+        "D_csec": {
+          "unweighted": {
+            "n": 335,
+            "min": 0.00011321181931393638,
+            "max": 411.6517857142857,
+            "p50": 1.0,
+            "p90": 1.232325924787671,
+            "p99": 6.294095818483714,
+            "mean": 4.275516841676692
+          },
+          "placement_weighted": {
+            "n": 335,
+            "min": 0.00011321181931393638,
+            "max": 411.6517857142857,
+            "p50": 1.0,
+            "p90": 1.1274392074452118,
+            "p99": 2.0,
+            "mean": 2.4648330572016843
+          },
+          "cells_above_cap": 3,
+          "cells_total": 335,
+          "share_above_cap": 0.008955223880597015,
+          "placement_share_above_cap": 0.004244709751215327,
+          "habit_expected_distortion_raw": 5.840365888207446,
+          "habit_expected_distortion_winsorized": 2.4776772220292926
+        }
+      },
+      "overflow": {
+        "observed_habit_overflow": 0.4333429190972431,
+        "overflow_vs_obs": {
+          "n": 20,
+          "min": -0.2498498625593448,
+          "max": 0.08476907918595311,
+          "p50": 0.03142675223802044,
+          "p90": 0.08291709908802306,
+          "p99": 0.08452316822834591,
+          "mean": -0.0188647743518714
+        },
+        "n_anchors": 20,
+        "n_feasible_relative": 7,
+        "per_type_share_at_worst_anchor": {
+          "MISC": 0.0,
+          "P100": 1.0,
+          "T4": 0.0,
+          "V100": 0.0,
+          "V100M32": 0.0
+        }
+      }
+    }
+  },
+  "elapsed_sec": 11.5,
+  "scope": "reviewer M7 tail: raw ratio percentiles and capacity-overflow distribution, same population/filters/budgets as 04_frontier.py"
+}

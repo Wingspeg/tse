@@ -1,19 +1,11 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite the paper below."
+message: "If you use this artifact, please cite the accompanying manuscript."
 type: software
-title: "Privacy-Enhanced Federated Learning Framework"
-version: 0.1.0
-date-released: 2026-08-06
-license: MIT
-# Replace with real author / paper metadata when the paper is accepted.
+title: "Artifact for: Non-Decomposable Ternary Authorization for Privacy-Preserving Computation"
 authors:
-  - family-names: "Author"
-    given-names: "Placeholder"
-keywords:
-  - federated learning
-  - differential privacy
-  - shapley value
-  - lattice cryptography
-  - folding proof
-  - renyi mutual information
-repository-code: "https://github.com/your-org/privacy_enhanced_framework"
+  - family-names: Wang
+    given-names: Liying
+    affiliation: "Tongji University, Shanghai, China"
+repository-code: "https://github.com/Wingspeg/tse"
+license: MIT
+date-released: "2026-12-04"

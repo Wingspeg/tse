@@ -1,0 +1,187 @@
+{
+  "jta_ablation": {
+    "JTA_full": {
+      "tp": 212985,
+      "fn": 0,
+      "fp": 0,
+      "tn": 1048065,
+      "detection_rate": 1.0,
+      "false_reject_rate": 0.0
+    },
+    "JTA_no_gap_detection": {
+      "tp": 212985,
+      "fn": 0,
+      "fp": 0,
+      "tn": 1048065,
+      "detection_rate": 1.0,
+      "false_reject_rate": 0.0
+    },
+    "JTA_no_candidate_filter": {
+      "tp": 0,
+      "fn": 212985,
+      "fp": 0,
+      "tn": 1048065,
+      "detection_rate": 0.0,
+      "false_reject_rate": 0.0
+    },
+    "JTA_independent_only": {
+      "tp": 0,
+      "fn": 212985,
+      "fp": 0,
+      "tn": 1048065,
+      "detection_rate": 0.0,
+      "false_reject_rate": 0.0
+    },
+    "JTA_pairwise_only": {
+      "tp": 189173,
+      "fn": 23812,
+      "fp": 0,
+      "tn": 1048065,
+      "detection_rate": 0.8882,
+      "false_reject_rate": 0.0
+    }
+  },
+  "jabrp_ablation": {
+    "JA_BPRP_full": 1.085449,
+    "JA_BPRP_no_auth_filter": 1.144831,
+    "JA_BPRP_no_randomization": 1.837477,
+    "JA_BPRP_no_privacy_opt": 1.144831
+  },
+  "tceb_ablation": {
+    "TCEB_full": {
+      "valid": 1000,
+      "wrong_task": 0,
+      "replay": 1000,
+      "expired": 0,
+      "tampered": 0,
+      "overcommit": 0,
+      "short_interval": 0,
+      "detection_rate": 0.8333,
+      "valid_accept_rate": 1.0
+    },
+    "TCEB_no_signature": {
+      "valid": 1000,
+      "wrong_task": 0,
+      "replay": 1000,
+      "expired": 0,
+      "tampered": 0,
+      "overcommit": 0,
+      "short_interval": 0,
+      "detection_rate": 0.8333,
+      "valid_accept_rate": 1.0
+    },
+    "TCEB_no_task_binding": {
+      "valid": 1000,
+      "wrong_task": 1000,
+      "replay": 1000,
+      "expired": 0,
+      "tampered": 0,
+      "overcommit": 0,
+      "short_interval": 0,
+      "detection_rate": 0.6667,
+      "valid_accept_rate": 1.0
+    },
+    "TCEB_no_epoch": {
+      "valid": 1000,
+      "wrong_task": 0,
+      "replay": 1000,
+      "expired": 0,
+      "tampered": 0,
+      "overcommit": 0,
+      "short_interval": 0,
+      "detection_rate": 0.8333,
+      "valid_accept_rate": 1.0
+    },
+    "TCEB_no_timestamp": {
+      "valid": 1000,
+      "wrong_task": 0,
+      "replay": 1000,
+      "expired": 1000,
+      "tampered": 0,
+      "overcommit": 0,
+      "short_interval": 0,
+      "detection_rate": 0.6667,
+      "valid_accept_rate": 1.0
+    },
+    "TCEB_no_interval": {
+      "valid": 1000,
+      "wrong_task": 0,
+      "replay": 1000,
+      "expired": 0,
+      "tampered": 0,
+      "overcommit": 0,
+      "short_interval": 1000,
+      "detection_rate": 0.6667,
+      "valid_accept_rate": 1.0
+    },
+    "TCEB_no_capacity": {
+      "valid": 1000,
+      "wrong_task": 0,
+      "replay": 1000,
+      "expired": 0,
+      "tampered": 1000,
+      "overcommit": 1000,
+      "short_interval": 0,
+      "detection_rate": 0.5,
+      "valid_accept_rate": 1.0
+    }
+  },
+  "erdb_ablation": {
+    "ERDB_full": {
+      "valid": 1000,
+      "tamper": 0,
+      "replay": 0,
+      "wrong_compute": 0,
+      "incomplete": 0,
+      "detection_rate": 1.0,
+      "valid_accept_rate": 1.0
+    },
+    "ERDB_no_signature": {
+      "valid": 1000,
+      "tamper": 0,
+      "replay": 0,
+      "wrong_compute": 0,
+      "incomplete": 0,
+      "detection_rate": 1.0,
+      "valid_accept_rate": 1.0
+    },
+    "ERDB_no_chain": {
+      "valid": 1000,
+      "tamper": 0,
+      "replay": 0,
+      "wrong_compute": 0,
+      "incomplete": 0,
+      "detection_rate": 1.0,
+      "valid_accept_rate": 1.0
+    },
+    "ERDB_no_compute": {
+      "valid": 1000,
+      "tamper": 0,
+      "replay": 0,
+      "wrong_compute": 0,
+      "incomplete": 0,
+      "detection_rate": 1.0,
+      "valid_accept_rate": 1.0
+    },
+    "ERDB_no_order": {
+      "valid": 1000,
+      "tamper": 0,
+      "replay": 0,
+      "wrong_compute": 0,
+      "incomplete": 0,
+      "detection_rate": 1.0,
+      "valid_accept_rate": 1.0
+    },
+    "ERDB_no_completeness": {
+      "valid": 1000,
+      "tamper": 0,
+      "replay": 0,
+      "wrong_compute": 0,
+      "incomplete": 1000,
+      "detection_rate": 0.75,
+      "valid_accept_rate": 1.0
+    }
+  },
+  "elapsed_sec": 13.5,
+  "scope": "complete component ablation on full A/C/D dataset"
+}

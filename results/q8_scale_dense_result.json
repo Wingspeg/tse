@@ -1,0 +1,195 @@
+{
+  "scope": "Q8 alphabet-growth panel densified to 7 points inside the original range; endpoints and generator identical to run_strengthened_experiments.py q8_asset_scalability()",
+  "asset_scalability_dense": [
+    {
+      "n_A": 10,
+      "n_C": 4,
+      "n_D": 100,
+      "R_size": 1182,
+      "beta_size": 4000,
+      "projection_sec": 0.0003,
+      "lookup_100k_sec": 0.0056,
+      "lookup_per_op_us": 0.06,
+      "reps": 5,
+      "projection_sec_all": [
+        0.0003,
+        0.0004,
+        0.0003,
+        0.0003,
+        0.0003
+      ],
+      "lookup_per_op_us_all": [
+        0.08,
+        0.06,
+        0.06,
+        0.05,
+        0.06
+      ],
+      "new_point": false
+    },
+    {
+      "n_A": 14,
+      "n_C": 5,
+      "n_D": 250,
+      "R_size": 5204,
+      "beta_size": 17500,
+      "projection_sec": 0.0016,
+      "lookup_100k_sec": 0.006,
+      "lookup_per_op_us": 0.06,
+      "reps": 5,
+      "projection_sec_all": [
+        0.0016,
+        0.0016,
+        0.0017,
+        0.0017,
+        0.0016
+      ],
+      "lookup_per_op_us_all": [
+        0.05,
+        0.06,
+        0.06,
+        0.06,
+        0.06
+      ],
+      "new_point": true
+    },
+    {
+      "n_A": 20,
+      "n_C": 5,
+      "n_D": 600,
+      "R_size": 17919,
+      "beta_size": 60000,
+      "projection_sec": 0.0052,
+      "lookup_100k_sec": 0.0073,
+      "lookup_per_op_us": 0.07,
+      "reps": 5,
+      "projection_sec_all": [
+        0.0049,
+        0.0052,
+        0.0054,
+        0.005,
+        0.0057
+      ],
+      "lookup_per_op_us_all": [
+        0.07,
+        0.07,
+        0.07,
+        0.08,
+        0.07
+      ],
+      "new_point": true
+    },
+    {
+      "n_A": 24,
+      "n_C": 6,
+      "n_D": 1433,
+      "R_size": 61882,
+      "beta_size": 206352,
+      "projection_sec": 0.0286,
+      "lookup_100k_sec": 0.0108,
+      "lookup_per_op_us": 0.11,
+      "reps": 5,
+      "projection_sec_all": [
+        0.0287,
+        0.0263,
+        0.0298,
+        0.0278,
+        0.0286
+      ],
+      "lookup_per_op_us_all": [
+        0.11,
+        0.1,
+        0.11,
+        0.11,
+        0.11
+      ],
+      "new_point": false
+    },
+    {
+      "n_A": 30,
+      "n_C": 7,
+      "n_D": 2200,
+      "R_size": 138370,
+      "beta_size": 462000,
+      "projection_sec": 0.1058,
+      "lookup_100k_sec": 0.0122,
+      "lookup_per_op_us": 0.12,
+      "reps": 5,
+      "projection_sec_all": [
+        0.1037,
+        0.1066,
+        0.1058,
+        0.1046,
+        0.1061
+      ],
+      "lookup_per_op_us_all": [
+        0.12,
+        0.13,
+        0.12,
+        0.12,
+        0.13
+      ],
+      "new_point": true
+    },
+    {
+      "n_A": 38,
+      "n_C": 8,
+      "n_D": 3200,
+      "R_size": 291460,
+      "beta_size": 972800,
+      "projection_sec": 0.2695,
+      "lookup_100k_sec": 0.0155,
+      "lookup_per_op_us": 0.15,
+      "reps": 5,
+      "projection_sec_all": [
+        0.259,
+        0.3008,
+        0.2816,
+        0.2695,
+        0.2684
+      ],
+      "lookup_per_op_us_all": [
+        0.19,
+        0.16,
+        0.15,
+        0.15,
+        0.15
+      ],
+      "new_point": true
+    },
+    {
+      "n_A": 50,
+      "n_C": 10,
+      "n_D": 5000,
+      "R_size": 750530,
+      "beta_size": 2500000,
+      "projection_sec": 0.7727,
+      "lookup_100k_sec": 0.0204,
+      "lookup_per_op_us": 0.2,
+      "reps": 5,
+      "projection_sec_all": [
+        0.7442,
+        0.7727,
+        0.8674,
+        0.7957,
+        0.7706
+      ],
+      "lookup_per_op_us_all": [
+        0.2,
+        0.19,
+        0.23,
+        0.2,
+        0.21
+      ],
+      "new_point": false
+    }
+  ],
+  "gates": {
+    "G1_original_R_sizes_reproduced": true,
+    "G2_seven_points": true,
+    "G3_R_size_monotone": true,
+    "G4_endpoints_unchanged": true
+  },
+  "all_gates_passed": true,
+  "elapsed_sec": 8.8
+}

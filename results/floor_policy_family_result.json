@@ -1,0 +1,104 @@
+{
+  "policy_family": "sensitivity(d)+privacy_level(a)+trust_level(c) >= theta",
+  "note": "pure sum rule, no whitelist; labels read from the asset tables",
+  "total_placements": 1261050,
+  "sweep": [
+    {
+      "theta": 0,
+      "R_size": 206352,
+      "algorithms_with_support": 24,
+      "algorithms_with_common_support": 24,
+      "all_intersect": true,
+      "admitted_placements": 1261050,
+      "admitted_share": 1.0,
+      "floor_bits_I_ZA": 1.144831,
+      "H_A_bits": 2.063194
+    },
+    {
+      "theta": 1,
+      "R_size": 206352,
+      "algorithms_with_support": 24,
+      "algorithms_with_common_support": 24,
+      "all_intersect": true,
+      "admitted_placements": 1261050,
+      "admitted_share": 1.0,
+      "floor_bits_I_ZA": 1.144831,
+      "H_A_bits": 2.063194
+    },
+    {
+      "theta": 2,
+      "R_size": 202056,
+      "algorithms_with_support": 24,
+      "algorithms_with_common_support": 24,
+      "all_intersect": true,
+      "admitted_placements": 1259335,
+      "admitted_share": 0.99864,
+      "floor_bits_I_ZA": 1.145244,
+      "H_A_bits": 2.061871
+    },
+    {
+      "theta": 3,
+      "R_size": 182576,
+      "algorithms_with_support": 24,
+      "algorithms_with_common_support": 24,
+      "all_intersect": true,
+      "admitted_placements": 1235830,
+      "admitted_share": 0.980001,
+      "floor_bits_I_ZA": 1.151392,
+      "H_A_bits": 2.043459
+    },
+    {
+      "theta": 4,
+      "R_size": 136088,
+      "algorithms_with_support": 21,
+      "algorithms_with_common_support": 21,
+      "all_intersect": true,
+      "admitted_placements": 1048065,
+      "admitted_share": 0.831105,
+      "floor_bits_I_ZA": 1.067591,
+      "H_A_bits": 1.671678
+    },
+    {
+      "theta": 5,
+      "R_size": 73897,
+      "algorithms_with_support": 16,
+      "algorithms_with_common_support": 16,
+      "all_intersect": true,
+      "admitted_placements": 922076,
+      "admitted_share": 0.731197,
+      "floor_bits_I_ZA": 0.944734,
+      "H_A_bits": 1.357398
+    },
+    {
+      "theta": 6,
+      "R_size": 25162,
+      "algorithms_with_support": 9,
+      "algorithms_with_common_support": 9,
+      "all_intersect": true,
+      "admitted_placements": 363725,
+      "admitted_share": 0.28843,
+      "floor_bits_I_ZA": 0.920002,
+      "H_A_bits": 1.336661
+    },
+    {
+      "theta": 7,
+      "R_size": 4515,
+      "algorithms_with_support": 3,
+      "algorithms_with_common_support": 3,
+      "all_intersect": true,
+      "admitted_placements": 109069,
+      "admitted_share": 0.086491,
+      "floor_bits_I_ZA": 0.00306,
+      "H_A_bits": 0.003737
+    }
+  ],
+  "gates": {
+    "G1_theta4_population_matches_main_table": true,
+    "G2_theta4_floor_matches_lp_repair": true,
+    "G3_theta4_algorithms_matches_lp_repair": true,
+    "G4_theta4_all_intersect": true
+  },
+  "all_gates_passed": true,
+  "all_theta_attainable": true,
+  "elapsed_sec": 4.1
+}

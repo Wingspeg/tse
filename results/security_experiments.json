@@ -1,0 +1,201 @@
+{
+  "ablation": {
+    "jta": {
+      "full_tp": 0,
+      "full_fp": 0,
+      "note": "JTA with/without gap detection gives same enforcement; gap detection provides non-decomposability warning"
+    },
+    "tceb_ablation": {
+      "tceb_full": {
+        "valid": 1000,
+        "wrong_task": 0,
+        "replay": 1000,
+        "expired": 0,
+        "tampered": 0,
+        "overcommit": 0,
+        "short_interval": 1000
+      },
+      "tceb_no_capacity": {
+        "valid": 1000,
+        "wrong_task": 0,
+        "replay": 1000,
+        "expired": 0,
+        "tampered": 1000,
+        "overcommit": 1000,
+        "short_interval": 1000
+      },
+      "tceb_no_task": {
+        "valid": 1000,
+        "wrong_task": 1000,
+        "replay": 1000,
+        "expired": 0,
+        "tampered": 0,
+        "overcommit": 0,
+        "short_interval": 1000
+      }
+    },
+    "erdb_note": "ERDB without compute binding misses wrong_compute violations"
+  },
+  "scalability": {
+    "scalability": [
+      {
+        "placements": 126105,
+        "jta_lookup_sec": 0.0195,
+        "projection_sec": 0.0926,
+        "beta_size": 206352,
+        "R_size": 136090
+      },
+      {
+        "placements": 315262,
+        "jta_lookup_sec": 0.0481,
+        "projection_sec": 0.0907,
+        "beta_size": 206352,
+        "R_size": 136090
+      },
+      {
+        "placements": 630525,
+        "jta_lookup_sec": 0.0946,
+        "projection_sec": 0.0942,
+        "beta_size": 206352,
+        "R_size": 136090
+      },
+      {
+        "placements": 945787,
+        "jta_lookup_sec": 0.1412,
+        "projection_sec": 0.1127,
+        "beta_size": 206352,
+        "R_size": 136090
+      },
+      {
+        "placements": 1261050,
+        "jta_lookup_sec": 0.1905,
+        "projection_sec": 0.1185,
+        "beta_size": 206352,
+        "R_size": 136090
+      }
+    ]
+  },
+  "sensitivity": {
+    "sensitivity": [
+      {
+        "threshold": 0,
+        "tp": 0,
+        "fn": 212985,
+        "fp": 0,
+        "tn": 1048065,
+        "detection_rate": 0.0,
+        "false_reject_rate": 0.0,
+        "R_size_est": 1048065
+      },
+      {
+        "threshold": 1,
+        "tp": 0,
+        "fn": 212985,
+        "fp": 0,
+        "tn": 1048065,
+        "detection_rate": 0.0,
+        "false_reject_rate": 0.0,
+        "R_size_est": 1048065
+      },
+      {
+        "threshold": 2,
+        "tp": 1715,
+        "fn": 211270,
+        "fp": 0,
+        "tn": 1048065,
+        "detection_rate": 0.0081,
+        "false_reject_rate": 0.0,
+        "R_size_est": 1049780
+      },
+      {
+        "threshold": 3,
+        "tp": 25220,
+        "fn": 187765,
+        "fp": 0,
+        "tn": 1048065,
+        "detection_rate": 0.1184,
+        "false_reject_rate": 0.0,
+        "R_size_est": 1073285
+      },
+      {
+        "threshold": 4,
+        "tp": 212985,
+        "fn": 0,
+        "fp": 0,
+        "tn": 1048065,
+        "detection_rate": 1.0,
+        "false_reject_rate": 0.0,
+        "R_size_est": 1261050
+      },
+      {
+        "threshold": 5,
+        "tp": 212985,
+        "fn": 0,
+        "fp": 125989,
+        "tn": 922076,
+        "detection_rate": 1.0,
+        "false_reject_rate": 0.1202,
+        "R_size_est": 1135061
+      },
+      {
+        "threshold": 6,
+        "tp": 212985,
+        "fn": 0,
+        "fp": 684340,
+        "tn": 363725,
+        "detection_rate": 1.0,
+        "false_reject_rate": 0.653,
+        "R_size_est": 576710
+      },
+      {
+        "threshold": 7,
+        "tp": 212985,
+        "fn": 0,
+        "fp": 938996,
+        "tn": 109069,
+        "detection_rate": 1.0,
+        "false_reject_rate": 0.8959,
+        "R_size_est": 322054
+      }
+    ]
+  },
+  "overhead": {
+    "overhead": {
+      "jta_lookup_sec": 0.205,
+      "jta_per_op_us": 0.16,
+      "independent_sec": 0.1446,
+      "independent_per_op_us": 0.11,
+      "pairwise_sec": 0.2574,
+      "pairwise_per_op_us": 0.2,
+      "hmac_verify_sec": 1.3472,
+      "hmac_per_op_us": 13.47,
+      "hash_chain_sec": 1.1407,
+      "hash_chain_per_op_us": 11.41,
+      "operations": 1261050
+    }
+  },
+  "attacks": {
+    "attacks": [
+      {
+        "attack": "random_unauthorized",
+        "attempts": 3388,
+        "jta_detected": 3388,
+        "detection_rate": 1.0
+      },
+      {
+        "attack": "targeted_field_swap",
+        "attempts": 0,
+        "jta_detected": 0,
+        "detection_rate": 0.0
+      },
+      {
+        "attack": "decomposition_exploit",
+        "attempts": 10000,
+        "jta_detected": 10000,
+        "detection_rate": 1.0
+      }
+    ]
+  },
+  "elapsed_sec": 22.4,
+  "scope": "security-paper experiment suite on full A/C/D dataset"
+}

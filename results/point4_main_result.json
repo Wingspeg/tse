@@ -1,0 +1,104 @@
+{
+  "total_instances": 4615959,
+  "evaluated": 461596,
+  "methods": {
+    "ERDB": {
+      "valid": {
+        "accept": 461596,
+        "reject": 0
+      },
+      "tamper": {
+        "accept": 0,
+        "reject": 461596
+      },
+      "replay": {
+        "accept": 0,
+        "reject": 461596
+      },
+      "wrong_compute": {
+        "accept": 0,
+        "reject": 461596
+      },
+      "incomplete": {
+        "accept": 0,
+        "reject": 461596
+      }
+    },
+    "FinalHash": {
+      "valid": {
+        "accept": 461596,
+        "reject": 0
+      },
+      "tamper": {
+        "accept": 461596,
+        "reject": 0
+      },
+      "replay": {
+        "accept": 461596,
+        "reject": 0
+      },
+      "wrong_compute": {
+        "accept": 461596,
+        "reject": 0
+      },
+      "incomplete": {
+        "accept": 0,
+        "reject": 461596
+      }
+    },
+    "MerkleRoot": {
+      "valid": {
+        "accept": 461596,
+        "reject": 0
+      },
+      "tamper": {
+        "accept": 461596,
+        "reject": 0
+      },
+      "replay": {
+        "accept": 461596,
+        "reject": 0
+      },
+      "wrong_compute": {
+        "accept": 461596,
+        "reject": 0
+      },
+      "incomplete": {
+        "accept": 0,
+        "reject": 461596
+      }
+    },
+    "InToto": {
+      "valid": {
+        "accept": 461596,
+        "reject": 0
+      },
+      "tamper": {
+        "accept": 461596,
+        "reject": 0
+      },
+      "replay": {
+        "accept": 0,
+        "reject": 461596
+      },
+      "wrong_compute": {
+        "accept": 461596,
+        "reject": 0
+      },
+      "incomplete": {
+        "accept": 0,
+        "reject": 461596
+      }
+    }
+  },
+  "gates": {
+    "G1_erdb_valid": true,
+    "G2_erdb_reject_all": true,
+    "G3_finalhash_misses_tamper": true,
+    "G4_intototo_misses_compute": true,
+    "G5_full_data": true
+  },
+  "all_gates_passed": true,
+  "elapsed_sec": 253.9,
+  "scope": "point-4 main table on real instances data"
+}

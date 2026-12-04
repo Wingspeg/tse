@@ -1,241 +1,126 @@
-# Trusted Security Enhancement for Privacy-Preserving Computation: A Unified Representation Framework for Algorithm, Computing Power and Data
+# Artifact: Non-Decomposable Ternary Authorization for Privacy-Preserving Computation
 
-A research framework that combines **Shapley-guided adaptive differential privacy**
-with **lattice-based collaborative folding proofs** for verifiable federated
-training. The framework is built around three privacy-sensitive resource
-axes — *algorithm*, *compute*, and *data* — and ships a full experiment suite
-covering accuracy, privacy–utility tradeoff, scalability, and linkage attack
-resistance.
+This repository is the artifact for the paper
 
-> **Status:** active research code. Cryptographic primitives use simplified
-> lattice constructions suitable for empirical comparison; the framework is
-> **not** intended for production security without further hardening. See
-> [Caveats & Honest Notes](#caveats--honest-notes) for details.
+> Liying Wang. *Non-Decomposable Ternary Authorization for Privacy-Preserving
+> Computation: Gap Detection and an Attainable Placement-Leakage Floor.*
+> Manuscript under review (Elsevier), 2026.
 
----
+It contains the deterministic rebuild pipeline for the A/C/D tables and the
+governance labels, the implementation of the four mechanisms (JTA, JA-BPRP,
+TCEB, ERDB), the experiment harness behind every measured table in the
+evaluation section, the result files from which each reported number is read,
+and a manifest that maps every number to the file it comes from.
 
-## Highlights
+The trace-level raw data and the derived tables are **not** stored here (size
+and redistribution terms); everything below is regenerated from the public
+Alibaba trace by the scripts in `dataprep/`.
 
-- **Shapley-guided noise allocation.** Three-way Rényi mutual information
-  decomposition on the (algorithm, compute, data) representations yields a
-  Shapley allocation that drives per-resource Gaussian noise calibration.
-  Higher-Shapley axes get tighter privacy budgets (smaller ε, larger σ).
-- **Collaborative folding proof.** Each participant commits to its enhanced
-  representation via a lattice (SIS) commitment; the aggregator folds them
-  into a single 32-byte proof that verifies in O(1) — empirically **~30×**
-  faster and **~10×** smaller than naive per-party verification.
-- **Federated simulation out of the box.** FedAvg with Dirichlet non-IID
-  partitioning on CIFAR-10, MNIST, and Fashion-MNIST, end-to-end runnable
-  in a few minutes on a single GPU.
-- **Reproducible experiments + figures.** One CLI produces the full set of
-  tables (JSON) and publication-style figures (PDF + 300 DPI PNG).
-
-## Results snapshot
-
-| Dataset        | Final Acc | Final MI | Verified | Avg Round |
-|----------------|-----------|----------|----------|-----------|
-| CIFAR-10       | 75.4%     | 0.47     | ✓        | 32 s      |
-| MNIST          | 99.4%     | 0.57     | ✓        | 24 s      |
-| Fashion-MNIST  | 92.1%     | 0.43     | ✓        | 24 s      |
-
-*Ablation: noise savings 1.9% over uniform; folding 30× faster verification.*
-
----
-
-## Installation
-
-### Recommended (uv)
-
-```bash
-git clone https://github.com/your-org/privacy_enhanced_framework
-cd privacy_enhanced_framework
-uv sync --extra dev
-source .venv/bin/activate
-```
-
-### Plain pip + venv
-
-```bash
-git clone https://github.com/your-org/privacy_enhanced_framework
-cd privacy_enhanced_framework
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -e ".[dev]"
-```
-
-### CPU-only (no CUDA)
-
-```bash
-pip install -e ".[dev,cpu]"
-# or, after `uv sync`:
-uv pip install --index-url https://download.pytorch.org/whl/cpu torch torchvision
-```
-
-> Tested on Python 3.11 / 3.12 / 3.13. macOS (Apple Silicon), Linux
-> (CUDA 12.x) verified.
-
----
-
-## Quickstart
-
-```bash
-# 1. Run a single federated training experiment (downloads CIFAR-10 on
-#    first run).
-pef train --dataset cifar10
-
-# 2. Run all three datasets and print a summary.
-pef train --all
-
-# 3. Run the supplementary experiments (scalability, privacy–utility,
-#    linkage, baselines).
-pef extras
-
-# 4. Generate all publication figures.
-pef viz single
-pef viz multi    # equivalent: pef viz-multi
-
-# 5. Full pipeline (training + extras + figures) — what a CI run does.
-pef pipeline
-```
-
-> Tip: the flat alias `pef viz-multi` is also accepted as a shortcut for
-> `pef viz multi`.
-
-All commands accept `--results-dir results` (default) and write JSON
-metadata plus PDF/PNG figures under `results/`.
-
-## CLI reference
-
-| Command                       | What it does                                            |
-|-------------------------------|---------------------------------------------------------|
-| `pef train --dataset NAME`    | Federated training on one dataset                       |
-| `pef train --all`             | Train on CIFAR-10, MNIST, Fashion-MNIST                 |
-| `pef ablation`                | 4-config ablation: full / −Shapley / −Folding / −Both   |
-| `pef extras`                  | Scalability, privacy-utility, linkage, baselines        |
-| `pef viz single`              | Single-dataset figures                                  |
-| `pef viz multi` / `pef viz-multi` | Cross-dataset figures + summary                    |
-| `pef pipeline`                | `train --all` + `extras` + `viz single` + `viz multi`   |
-| `pef version`                 | Print the installed version                             |
-| `pef --help`                  | Discoverable help (Typer auto-docs)                     |
-
-Each subcommand has `--help`:
-
-```bash
-pef train --help
-pef ablation --help
-```
-
-## Project layout
+## Layout
 
 ```
-privacy_enhanced_framework/
-├── pyproject.toml          # build + deps + ruff + pytest + mypy
-├── README.md / README.zh.md
-├── LICENSE                 # MIT
-├── CHANGELOG.md
-├── .github/workflows/ci.yml
-├── src/pef/                # the actual package
-│   ├── cli.py              # Typer entry point
-│   ├── config.py           # lattice / DP / FL hyper-params
-│   ├── lattice_utils.py    # SIS hash, Merkle tree, sampler
-│   ├── representation.py   # trusted 3-axis representation
-│   ├── renyi_mutual_info.py# pairwise / three-way Rényi MI estimator
-│   ├── shapley_enhancement.py  # adaptive noise calibration
-│   ├── collaborative_folding.py# folding proof protocol
-│   ├── federated_simulation.py # FedAvg + Dirichlet + main loop
-│   ├── experiments_extra.py    # scalability / privacy / linkage
-│   ├── ablation.py             # 4-config component ablation
-│   ├── visualization.py        # single-dataset figures
-│   └── visualization_multi.py  # cross-dataset figures + summary
-└── tests/                  # smoke + unit tests (CPU-only)
+dataprep/                     rebuild of the A/C/D tables, governance labels,
+                              feasibility/support/frontier/channel-attack data
+  common.py                   shared paths and trace schemas
+  01_build_tables.py          normalize raw CSVs -> per-task placements
+  02_feasibility.py           feasible-set spectrum
+  03_support.py, 03b_heldout.py, 03c_coarse.py   observed/held-out support
+  04_frontier.py              rate-distortion frontier (Blahut-Arimoto sweep)
+  05_channel_attack.py        held-out channel attack and null floors
+  out_meta/parc_v2_matched_cost.json             matched-cost metadata
+validation/acd_secure_v1/three_element_v1/acd_deep_v1/
+                              experiment harness; paths are script-relative
+  prep_acd_dataset.py         build the 1,261,050-row A/C/D dataset + R
+  point1_auth_tensor.py       JTA core (authorization tensor, gap detection)
+  point3_evidence.py          TCEB evidence ledger
+  point3_rats.py              renewal / freshness verifier
+  point4_provenance.py        ERDB hash-chain provenance
+  point2_policy_fixtures.py   policy validity fixtures (negative controls)
+  run_main_table.py           authorization enforcement table
+  run_point2_main.py          placement-privacy table
+  run_point2_lp_repair.py     HiGHS LP (MAP floor + TV degeneracy)
+  run_point2_stats_cluster.py day-cluster bootstrap for the leakage gap
+  run_point3_main.py          TCEB detection table
+  run_point3_rats.py          freshness-attestation rows
+  run_point4_main.py          ERDB tampering table
+  run_point1.py, run_point3.py, run_point4.py    mechanism walk-throughs
+  run_published_baselines.py  baseline comparisons
+  run_ablation_study.py       component ablation
+  run_frontier_tail.py        frontier robustness (tail statistics)
+  run_floor_policy_family.py  policy-family sweep (theta = 0..7)
+  run_q8_scale_dense.py       asset-scalability sweep
+  run_security_experiments.py overhead / attack / sensitivity suite
+  run_strengthened_experiments.py  bootstrap CMI, adaptive attacks, tests
+  run_trace_main.py           trace-level data-quality facts
+  test_*.py                   self-contained unit tests
+results/                      result JSONs read by the paper
+manifest/paper_numbers.md     every reported number -> file/cell provenance
+manifest/extract_and_plot.py  regenerates figures + the manifest
+legacy/pef-prototype/         unrelated earlier prototype, kept for history
 ```
 
-## How the three mechanisms fit together
+## Reproduction
 
-```
-            ┌──────────────────────────────────────────────┐
-            │ Per-round federated training (FedAvg)         │
-            └────────────────────┬─────────────────────────┘
-                                 │
-            per client, per round: (φ_a, φ_c, φ_d)
-            ALGO  =  algorithm representation  (model Δ)
-            COMP  =  compute   representation  (flops/mem/bw)
-            DATA  =  data     representation  (sample stats)
-                                 │
-                                 ▼
-            ┌──────────────────────────────────────────────┐
-            │ Shapley-guided adaptive noise (3-way Rényi MI)│
-            │   sv_a, sv_c, sv_d  →  ε_r  →  σ_r            │
-            │ iterate until I_α(φ̃_a; φ̃_c; φ̃_d) ≤ θ         │
-            └────────────────────┬─────────────────────────┘
-                                 │  enhanced (φ̃_a, φ̃_c, φ̃_d)
-                                 ▼
-            ┌──────────────────────────────────────────────┐
-            │ Collaborative folding proof                   │
-            │   SIS-commit each φ̃  →  fold →  32-byte proof│
-            │   O(1) verification, ~30× faster than naive    │
-            └────────────────────┬─────────────────────────┘
-                                 │
-                                 ▼
-                       global model + verified proof
-```
+Requirements: Python 3.10+, `pip install -r requirements.txt`
+(`numpy`, `pandas`, `highspy`; `matplotlib` only for the figure script).
 
-## Configuration
+1. Download the Alibaba PAI GPU cluster trace v2020 from the Alibaba Cluster
+   Trace Program (github.com/alibaba/clusterdata) and unpack it to
+   `data/alibaba-cluster-trace-gpu-v2020/raw/` (override with `TRACE_RAW`).
+2. Rebuild the derived tables (writes to `dataprep/local_out/`, override with
+   `SEC_OUT`):
 
-All hyper-parameters live in `src/pef/config.py`. The most commonly
-tuned ones:
+   ```bash
+   cd dataprep
+   python 01_build_tables.py && python 02_feasibility.py && python 03_support.py
+   python 03b_heldout.py && python 03c_coarse.py
+   python 04_frontier.py && python 05_channel_attack.py
+   ```
 
-| Symbol            | Default | Meaning                                    |
-|-------------------|---------|--------------------------------------------|
-| `Q`               | 12289   | Lattice modulus                            |
-| `N_LAT`           | 256     | Lattice dimension                          |
-| `ALPHA_RENYI`     | 2.0     | Rényi order                                |
-| `THETA`           | 0.5     | MI convergence threshold                   |
-| `EPSILON_0`       | 1.0     | Base privacy budget                        |
-| `LAMBDA_PARAM`    | 2.0     | Shapley weight in noise calibration        |
-| `NUM_PARTICIPANTS`| 10      | Clients                                    |
-| `NUM_ROUNDS`      | 20      | Rounds                                     |
-| `DIRICHLET_ALPHA` | 0.5     | Non-IID concentration                      |
-| `SEED`            | 42      | Global seed                                |
+3. Build the A/C/D dataset and the authorization relation R, then run any
+   experiment script. Scripts locate `dataprep/local_out/` relative to
+   themselves; run them from their own directory:
 
-## Development
+   ```bash
+   cd validation/acd_secure_v1/three_element_v1/acd_deep_v1
+   python prep_acd_dataset.py        # -> dataprep/local_out/acd/
+   python run_main_table.py          # -> main_table_result.json, ...
+   ```
 
-```bash
-# Format + lint
-ruff format .
-ruff check .
+4. `python manifest/extract_and_plot.py` regenerates the figures and
+   `manifest/paper_numbers.md` from the measured files.
 
-# Tests (CPU only, <30 s on a laptop)
-pytest
+## Table-to-code map (Section 6 of the paper)
 
-# Type check
-mypy src/pef
-```
+| Item | Script | Result file |
+|---|---|---|
+| Held-out channel prediction, card-type support | `03b_heldout.py`, `03c_coarse.py` | `support/{heldout,coarse}.json` |
+| Rate-distortion frontier | `04_frontier.py` | `out_meta/frontier/frontier_table.csv` |
+| Channel attack, null floors | `05_channel_attack.py` | `out_meta/adversary/*.csv` |
+| Authorization enforcement (tab:auth) | `run_main_table.py` | `results/main_table_result.json` |
+| Placement privacy (tab:privacy) | `run_point2_main.py`, `run_point2_lp_repair.py`, `run_point2_stats_cluster.py` | `results/point2_*_result.json` |
+| Baseline comparisons | `run_published_baselines.py` | `results/published_baselines_result.json` |
+| TCEB detection (tab:tceb) | `run_point3_main.py`, `run_point3_rats.py` | `results/point3_main_result.json` |
+| ERDB tampering (tab:erdb) | `run_point4_main.py` | `results/point4_main_result.json` |
+| Overhead (tab:overhead) | `run_security_experiments.py` | `results/security_experiments.json` |
+| Component ablation (tab:ablation) | `run_ablation_study.py` | `results/ablation_study.json` |
+| Policy-family sweep, frontier tail | `run_floor_policy_family.py`, `run_frontier_tail.py` | `results/*_result.json` |
+| Scale sweep | `run_q8_scale_dense.py` | `results/q8_scale_dense_result.json` |
+| Strengthened statistics | `run_strengthened_experiments.py` | `results/strengthened_experiments.json` |
 
-## Caveats & honest notes
+## What is deliberately not included
 
-This is a **research artifact**, not a production security library. Two
-points to be aware of when reading the code or the paper draft:
+- The raw trace and all derived tables (~GBs; regenerated by `dataprep/`).
+- Exploratory variants that back no reported number: the P0/P1 posterior and
+  JABRP/JACPP development branches, perturbation and non-degeneracy probes,
+  and their pre-registration notes. Their outputs do not appear in the paper.
+- Internal manuscripts, review correspondence, and experiment logs that name
+  machines, accounts, or users.
 
-1. **Lattice "signature".** `lattice_utils.lattice_sign` is a placeholder
-   that derives a deterministic short vector from `SHA256(message)`. It is
-   *not* a real SIS-based signature scheme. The verification routine
-   (`verify_signature`) only checks norm, not a preimage-style relation.
-2. **Rényi MI estimator.** `renyi_mutual_info.estimate_*_renyi_mi` uses a
-   closed-form Gaussian approximation (`-½ log(1-ρ²)`) rather than a true
-   KSG k-NN estimator. This is fast and reproducible but biased away from
-   non-Gaussian structure. The framework is correct *up to this
-   approximation* — please disclose it explicitly in the paper text.
-
-These are both known to the authors and will be addressed in a follow-up
-release that swaps in a real signature scheme and a kNN-based estimator.
-
-## Citation
-
-If you use this framework in academic work, please cite the accompanying
-paper (to be added). A `CITATION.cff` file is included for GitHub's
-built-in citation support.
+`legacy/pef-prototype/` is an earlier, unrelated federated-learning prototype
+that used to live at this repository root; it is kept unchanged for history
+and is not part of the paper.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT (see `LICENSE`).

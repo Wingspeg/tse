@@ -1,0 +1,169 @@
+{
+  "Q4_bootstrap_cmi": {
+    "JA_BPRP": {
+      "mean": 1.128554,
+      "ci95_low": 1.098944,
+      "ci95_high": 1.148342
+    },
+    "URFS": {
+      "mean": 1.21703,
+      "ci95_low": 1.194321,
+      "ci95_high": 1.240132
+    },
+    "JA_BPRP_vs_URFS_diff": {
+      "mean": -0.088476,
+      "ci95_low": -0.100157,
+      "ci95_high": -0.075949
+    },
+    "ja_better_count": 50,
+    "n_bootstrap": 50,
+    "sign_test_p_value": 0.0,
+    "significant_at_005": true
+  },
+  "Q6_full_erdb_ablation": {
+    "ERDB_full": {
+      "valid": 1000,
+      "tamper": 0,
+      "replay": 0,
+      "wrong_compute": 0,
+      "incomplete": 0,
+      "detection_rate": 1.0,
+      "valid_accept_rate": 1.0
+    },
+    "ERDB_no_signature": {
+      "valid": 1000,
+      "tamper": 0,
+      "replay": 0,
+      "wrong_compute": 0,
+      "incomplete": 0,
+      "detection_rate": 1.0,
+      "valid_accept_rate": 1.0
+    },
+    "ERDB_no_chain": {
+      "valid": 1000,
+      "tamper": 0,
+      "replay": 0,
+      "wrong_compute": 0,
+      "incomplete": 0,
+      "detection_rate": 1.0,
+      "valid_accept_rate": 1.0
+    },
+    "ERDB_no_compute": {
+      "valid": 1000,
+      "tamper": 0,
+      "replay": 0,
+      "wrong_compute": 0,
+      "incomplete": 0,
+      "detection_rate": 1.0,
+      "valid_accept_rate": 1.0
+    },
+    "ERDB_no_order": {
+      "valid": 1000,
+      "tamper": 0,
+      "replay": 0,
+      "wrong_compute": 0,
+      "incomplete": 0,
+      "detection_rate": 1.0,
+      "valid_accept_rate": 1.0
+    },
+    "ERDB_no_completeness": {
+      "valid": 1000,
+      "tamper": 0,
+      "replay": 0,
+      "wrong_compute": 0,
+      "incomplete": 1000,
+      "detection_rate": 0.75,
+      "valid_accept_rate": 1.0
+    },
+    "ERDB_no_replay": {
+      "valid": 1000,
+      "tamper": 0,
+      "replay": 0,
+      "wrong_compute": 0,
+      "incomplete": 0,
+      "detection_rate": 1.0,
+      "valid_accept_rate": 1.0
+    }
+  },
+  "Q7_unified_tceb": {
+    "valid": 1000,
+    "wrong_task": 0,
+    "replay": 0,
+    "expired": 0,
+    "tampered": 0,
+    "overcommit": 0,
+    "short_interval": 0,
+    "detection_rate": 1.0,
+    "valid_accept_rate": 1.0
+  },
+  "Q8_asset_scalability": [
+    {
+      "n_A": 10,
+      "n_C": 4,
+      "n_D": 100,
+      "R_size": 1182,
+      "beta_size": 4000,
+      "projection_sec": 0.0002,
+      "lookup_100k_sec": 0.0122,
+      "lookup_per_op_us": 0.12
+    },
+    {
+      "n_A": 24,
+      "n_C": 6,
+      "n_D": 1433,
+      "R_size": 61882,
+      "beta_size": 206352,
+      "projection_sec": 0.0195,
+      "lookup_100k_sec": 0.019,
+      "lookup_per_op_us": 0.19
+    },
+    {
+      "n_A": 50,
+      "n_C": 10,
+      "n_D": 5000,
+      "R_size": 750530,
+      "beta_size": 2500000,
+      "projection_sec": 0.3926,
+      "lookup_100k_sec": 0.0268,
+      "lookup_per_op_us": 0.27
+    }
+  ],
+  "Q10_adaptive_attacks": [
+    {
+      "attack": "random",
+      "attempts": 3388,
+      "detected": 3388,
+      "detection_rate": 1.0
+    },
+    {
+      "attack": "adaptive_independent_bypass",
+      "attempts": 5000,
+      "detected": 5000,
+      "detection_rate": 1.0
+    },
+    {
+      "attack": "adaptive_pairwise_bypass",
+      "attempts": 5000,
+      "detected": 5000,
+      "detection_rate": 1.0
+    },
+    {
+      "attack": "adaptive_field_flip",
+      "attempts": 0,
+      "detected": 0,
+      "detection_rate": 0.0
+    }
+  ],
+  "Q12_statistical_tests": {
+    "test": "Wilcoxon signed-rank (bootstrap)",
+    "n_samples": 200,
+    "jta_mean_detection": 1.0,
+    "pairwise_mean_detection": 0.8884,
+    "mean_difference": 0.1116,
+    "jta_better_count": 200,
+    "p_value": 0.0,
+    "significant_at_005": true
+  },
+  "elapsed_sec": 11.3,
+  "scope": "strengthened experiments (fast bootstrap, small Q8)"
+}

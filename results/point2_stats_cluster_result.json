@@ -1,0 +1,46 @@
+{
+  "scope": "day-cluster resampling (unit = day), replaces row-level bootstrap + Wilcoxon over replicates",
+  "resampling_unit": "day bucket of start_time // 86400",
+  "n_day_clusters": 71,
+  "span_days": 75,
+  "replicates": 1000,
+  "seed": 20261201,
+  "interval": "percentile 2.5/97.5",
+  "note": "no significance test is run over bootstrap replicates; they are not independent samples",
+  "privacy_cmi_bits": {
+    "point_estimates": {
+      "JA_BPRP": 1.0675911211252669,
+      "URFS": 1.0854494013655582
+    },
+    "difference_JA_BPRP_minus_URFS": {
+      "point": -0.017858280240291347,
+      "bootstrap_mean": -0.017895838688063468,
+      "ci95": [
+        -0.020309427267045616,
+        -0.015238981875501963
+      ],
+      "fraction_replicates_negative": 1.0
+    },
+    "per_policy_ci95": {
+      "JA_BPRP": [
+        1.0104417604918237,
+        1.1207980255027796
+      ],
+      "URFS": [
+        1.0262973147861167,
+        1.1404468404360146
+      ]
+    }
+  },
+  "enforcement_detection_advantage": {
+    "point": 0.018882677134134253,
+    "bootstrap_mean": 0.018965437406822255,
+    "ci95": [
+      0.016299893371601745,
+      0.02142470785066283
+    ],
+    "fraction_replicates_positive": 1.0,
+    "alpha_R_size": 164820
+  },
+  "elapsed_sec": 6.9
+}
